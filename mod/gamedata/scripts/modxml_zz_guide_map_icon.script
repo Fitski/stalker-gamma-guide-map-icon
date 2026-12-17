@@ -1,0 +1,34 @@
+--[[
+Graxx's Guide Map Icon: gives the PDA guide spot (level_spot = guider, ui_pda2_scout_location) its own icon,
+a signpost in AlphaLion's map-marker ring, so a guide no longer looks like an Important Character (VIP).
+AlphaLion's Reworked Stash Quest and Map Markers sets the guide's small icon to its VIP icon from its own
+modxml_AL_MapSpots scripts; DXML runs modxml scripts in name order, so this file (modxml_zz...) sets the
+texture after AlphaLion's (modxml_al...) and after any other modxml script that touches the guide spot.
+--]]
+
+-- map spot files that define the guide spot, each screen ratio's own copy
+SPOT_FILES = {
+	[ [[ui\map_spots.xml]] ] = true,
+	[ [[ui\map_spots_16.xml]] ] = true,
+	[ [[ui\map_spots_219.xml]] ] = true,
+	[ [[ui\map_spots_43.xml]] ] = true,
+}
+
+TEXTURES = {
+	["ui_pda2_scout_location_spot > texture"] = "ui_guide_map_icon-large",
+	["ui_pda2_scout_location_mini_spot > texture"] = "ui_guide_map_icon-small",
+}
+
+function on_xml_read()
+	RegisterScriptCallback("on_xml_read", function(xml_file_name, xml_obj)
+		if not SPOT_FILES[xml_file_name] then
+			return
+		end
+		for selector, texture in pairs(TEXTURES) do
+			local res = xml_obj:query(selector)
+			if res[1] then
+				xml_obj:setText(res[1], texture)
+			end
+		end
+	end)
+end

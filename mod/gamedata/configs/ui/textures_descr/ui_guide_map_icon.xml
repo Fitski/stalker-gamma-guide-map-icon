@@ -1,0 +1,7 @@
+<w>
+	<!-- Graxx's Guide Map Icon: the PDA map icon of a guide (a signpost in AlphaLion's map-marker ring) -->
+	<file name="ui\guide_map_icon\guide_spot">
+		<texture id="ui_guide_map_icon-large"	x="0"	y="0"	width="19"	height="19"/>
+		<texture id="ui_guide_map_icon-small"	x="24"	y="0"	width="15"	height="14"/>
+	</file>
+</w>

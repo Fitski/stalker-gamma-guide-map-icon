@@ -1,0 +1,6 @@
+; Graxx's Guide Map Icon: the Zaton station merc guide gets the guide icon on the PDA map (level_spot guider) instead of
+; the Important Character one. Named _zz_ to load after the other mods' DLTX files for zat_stancia_mlr_logic.ltx.
+; @ = create or override: only REDone Collection Vol.2 gives him this logic section. Without it the
+; section is created empty plus this key, and no job uses it, so nothing changes in game.
+@[logic@zat_stancia_guide_merc]
+level_spot = guider
